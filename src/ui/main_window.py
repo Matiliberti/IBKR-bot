@@ -26,6 +26,7 @@ from src.ui.trades_widget import TradesWidget
 from src.ui.news_widget import NewsWidget
 from src.ui.approval_dialog import ApprovalDialog
 from src.ui.settings_dialog import SettingsDialog
+from src.ui.pattern_trader_widget import PatternTraderWidget
 
 
 # ── Small toggle-switch widget ────────────────────────────────────────────────
@@ -113,6 +114,7 @@ class MainWindow(QMainWindow):
 
     def _build_ui(self):
         self.setWindowTitle("IBKR AI Trader")
+        self.setWindowIcon(QIcon("icon.ico"))
         self.resize(1280, 820)
         self.setMinimumSize(900, 600)
 
@@ -214,6 +216,13 @@ class MainWindow(QMainWindow):
         self._news_widget = NewsWidget()
         self._news_widget.analyse_requested.connect(self._run_analysis)
         self._tabs.addTab(self._news_widget, "News & Analysis")
+
+        self._pattern_widget = PatternTraderWidget(
+            ibkr_client    = self.ibkr,
+            trading_engine = self.engine,
+            config         = self.config,
+        )
+        self._tabs.addTab(self._pattern_widget, "Pattern Trader")
 
         # ── Status bar ────────────────────────────────────────────────────────
         self._status = QStatusBar()
@@ -628,6 +637,7 @@ class MainWindow(QMainWindow):
         print(full)   # also print to console for debugging
 
     def closeEvent(self, event):
+        self._pattern_widget.cleanup()
         self.fetcher.stop()
         self.analyst.terminate()
         self.ibkr.stop()

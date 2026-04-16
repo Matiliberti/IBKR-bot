@@ -14,6 +14,14 @@ try:
 except ImportError:
     IB_AVAILABLE = False
 
+_BAR_SIZE_MAP = {
+    "1 min":   "1 min",
+    "5 mins":  "5 mins",
+    "15 mins": "15 mins",
+    "1 hour":  "1 hour",
+    "1 day":   "1 day",
+}
+
 
 class IBKRSignals(QObject):
     connected       = pyqtSignal(bool, str)   # (success, message)
@@ -77,6 +85,27 @@ class IBKRClient(QThread):
         except Exception as e:
             self.signals.error.emit(f"Order error: {e}")
             return None
+
+    def get_historical_bars(self, ticker: str, bar_size: str = "5 mins",
+                            duration: str = "5 D", exchange: str = "SMART",
+                            currency: str = "USD") -> list:
+        """
+        Fetch historical OHLCV bars from IBKR.
+        Returns a list of dicts: {date, open, high, low, close, volume}.
+        """
+        if not self.is_connected or not IB_AVAILABLE:
+            return []
+        future = asyncio.run_coroutine_threadsafe(
+            self._get_historical_bars_async(
+                ticker, bar_size, duration, exchange, currency
+            ),
+            self._loop,
+        )
+        try:
+            return future.result(timeout=30)
+        except Exception as e:
+            self.signals.error.emit(f"Historical data error: {e}")
+            return []
 
     def get_market_price(self, ticker: str, exchange: str = "SMART",
                          currency: str = "USD") -> Optional[float]:
@@ -198,6 +227,31 @@ class IBKRClient(QThread):
             order = LimitOrder(action.upper(), quantity, limit_price)
         trade = self._ib.placeOrder(contract, order)
         return trade.order.orderId
+
+    async def _get_historical_bars_async(self, ticker, bar_size, duration,
+                                          exchange, currency) -> list:
+        contract = Stock(ticker, exchange, currency)
+        await self._ib.qualifyContractsAsync(contract)
+        bars = await self._ib.reqHistoricalDataAsync(
+            contract,
+            endDateTime    = "",
+            durationStr    = duration,
+            barSizeSetting = bar_size,
+            whatToShow     = "TRADES",
+            useRTH         = True,
+            formatDate     = 1,
+        )
+        return [
+            {
+                "date":   str(bar.date),
+                "open":   bar.open,
+                "high":   bar.high,
+                "low":    bar.low,
+                "close":  bar.close,
+                "volume": bar.volume,
+            }
+            for bar in bars
+        ]
 
     async def _get_price_async(self, ticker, exchange, currency):
         contract = Stock(ticker, exchange, currency)
