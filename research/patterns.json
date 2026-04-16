@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "updated_at": "2026-04-15T16:38:17.047170",
+    "trade_count": 120,
+    "overall_win_rate": 0.558,
+    "total_pnl": 515.55,
+    "data_confidence": 1.0,
+    "note": "High confidence patterns"
+  },
+  "sources": {
+    "reliable": {
+      "cnbc": 0.622,
+      "wsj": 0.608,
+      "reuters": 0.576
+    },
+    "unreliable": {
+      "yahoo_finance": 0.444
+    }
+  },
+  "keywords": {
+    "bullish": [
+      "estimates",
+      "misses",
+      "outlook",
+      "meta",
+      "hit",
+      "supply",
+      "cut",
+      "target",
+      "disruptions",
+      "price",
+      "chain",
+      "revenue",
+      "buy",
+      "market",
+      "record"
+    ],
+    "bearish": [
+      "expands",
+      "mixed",
+      "inflation",
+      "drops",
+      "disappoints",
+      "markets",
+      "sell",
+      "off",
+      "data"
+    ]
+  },
+  "timing": {
+    "best_reaction_window_minutes": "1\u201310 min",
+    "all_buckets": {
+      "1\u201310 min": {
+        "avg_pnl": 12.51,
+        "trade_count": 22,
+        "win_rate": 0.727
+      },
+      "10\u201316 min": {
+        "avg_pnl": -0.01,
+        "trade_count": 21,
+        "win_rate": 0.524
+      },
+      "16\u201321 min": {
+        "avg_pnl": 5.12,
+        "trade_count": 20,
+        "win_rate": 0.6
+      },
+      "21\u201328 min": {
+        "avg_pnl": 8.58,
+        "trade_count": 21,
+        "win_rate": 0.571
+      },
+      "28\u201336 min": {
+        "avg_pnl": 5.14,
+        "trade_count": 22,
+        "win_rate": 0.545
+      },
+      "36\u201345 min": {
+        "avg_pnl": 0.13,
+        "trade_count": 23,
+        "win_rate": 0.522
+      }
+    }
+  },
+  "tickers": {
+    "strong": {
+      "META": 0.923,
+      "AAPL": 0.857
+    },
+    "avoid": {}
+  },
+  "hours": {
+    "good_hours": [
+      "02:00",
+      "07:00",
+      "10:00",
+      "11:00",
+      "14:00",
+      "15:00",
+      "17:00",
+      "18:00",
+      "22:00",
+      "23:00"
+    ]
+  },
+  "prompt_injection": "# Learned patterns (confidence: 100%)\n\nHistorically reliable news sources: cnbc (62% win rate), wsj (61% win rate), reuters (58% win rate)\nHistorically unreliable sources (be skeptical): yahoo_finance (44% win rate)\nKeywords historically preceding profitable trades: estimates, misses, outlook, meta, hit, supply, cut, target\nKeywords historically preceding losing trades: expands, mixed, inflation, drops, disappoints, markets, sell, off\nTickers with strong historical performance: META (92%), AAPL (86%)\nOptimal trade reaction window after news: 1\u201310 min\nBest trading hours (UTC): 02:00, 07:00, 10:00, 11:00, 14:00, 15:00, 17:00, 18:00, 22:00, 23:00"
+}

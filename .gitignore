@@ -1,0 +1,28 @@
+# Secrets & config
+config.json
+
+# Database
+data/
+*.db
+
+# Claude session files
+.claude/
+
+# Obsidian vault settings
+.obsidian/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+*.egg-info/
+
+# Research output (generated charts)
+research/output/
+
+# OS
+.DS_Store
+Thumbs.db
